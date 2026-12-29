@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Booook</title>
+<meta name="theme-color" content="#F4F4F6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Booook">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="fixTop">
+<div class="brand" id="brand">Booook</div>
+
+<nav class="topbar" id="topbar">
+  <button type="button" class="box" data-nav="todo"><span class="num" id="cTodo">0</span><span class="lbl">진행</span></button>
+  <button type="button" class="box" data-nav="done"><span class="num" id="cDone">0</span><span class="lbl">완료</span></button>
+  <button type="button" class="box" data-nav="stats"><span class="num ico">▥</span><span class="lbl">통계</span></button>
+  <button type="button" class="box" data-nav="new"><span class="num ico plus">+</span><span class="lbl">새책 등록</span></button>
+</nav>
+</header>
+
+<main>
+  <!-- 목록 -->
+  <section id="vList" class="view">
+    <div class="listHead">
+      <h2>서평 목록</h2>
+      <div class="legend" id="legend">
+        <span class="lg"><i class="sd s-prog"></i>진행예정</span>
+        <span class="lg"><i class="sd s-ready"></i>진행중</span>
+        <span class="lg"><i class="sd s-over"></i>마감 지남</span>
+      </div>
+    </div>
+    <input id="q" class="search" type="search" placeholder="제목·출판사 검색" autocomplete="off">
+    <div id="list"></div>
+  </section>
+
+  <!-- 등록/수정 -->
+  <section id="vEdit" class="view hidden">
+    <h2 id="editTitle">새책 등록</h2>
+    <form id="f" autocomplete="off" novalidate>
+      <div class="fld"><label>책제목</label><input name="title" type="text"></div>
+      <div class="fld"><label>저자</label><input name="author" type="text"></div>
+      <div class="fld"><label>출판사</label><input name="publisher" type="text"></div>
+      <div class="row3">
+        <div class="fld"><label>장르</label><select name="genre"></select></div>
+        <div class="fld"><label>출처</label><select name="source"></select></div>
+        <div class="fld"><label>회신방법</label><select name="reply"></select></div>
+      </div>
+      <div class="row2">
+        <div class="fld"><label>마감일</label><input name="deadline" type="date"></div>
+        <div class="fld"><label>원고료</label><input name="fee" type="text" inputmode="numeric" placeholder="0"></div>
+      </div>
+      <div class="fld"><label>진행항목</label>
+        <div class="useRow" id="useRow"></div>
+      </div>
+      <div class="fld hidden" id="urlFld"><label>서평 URL</label><textarea name="url" rows="5"></textarea></div>
+      <div class="actions">
+        <button type="button" class="btnGhost" id="btnCancel">취소</button>
+        <button type="submit" class="btnPrimary">저장</button>
+      </div>
+      <button type="button" class="btnDel hidden" id="btnDel">삭제</button>
+    </form>
+  </section>
+
+  <!-- 통계 -->
+  <section id="vStats" class="view hidden"><h2>통계</h2><div id="stats"></div>
+    <h2>Backup</h2>
+    <div class="card pad">
+      <p class="muted">기록은 이 기기의 브라우저에만 저장됩니다. 정기적으로 백업 파일을 저장해 두세요.</p>
+      <button type="button" class="btnPrimary wide" id="btnExport">백업 파일 저장 (JSON)</button>
+      <label class="btnGhost wide fileBtn">백업 파일 불러오기<input type="file" id="fileImp" accept=".json,application/json"></label>
+      <p class="muted small">불러오기를 하면 현재 기록이 백업 파일 내용으로 바뀝니다.</p>
+    </div>
+  </section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
