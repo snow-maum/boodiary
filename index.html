@@ -1,15 +1,12 @@
 <!doctype html>
 <html lang="ko">
-
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f8e9ec"><meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg">
-<title>나의 서평 다이어리</title><link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#f5f5f3"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Booook">
+<title>Booook</title><link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
 <div class="shell">
 <aside>
 <div class="stats">
@@ -18,16 +15,18 @@
 <div class="stat"><strong id="sum">0원</strong></div>
 </div>
 <nav>
-<button data-tab="list">📚 List </button>
+<button data-tab="list">📚 List</button>
 <button data-tab="add">＋ Register</button>
 <button data-tab="stats">📊 Stats</button>
 <button data-tab="backup">⚙️Backup</button>
 </nav>
 </aside>
-
 <main>
 <section id="list"><div class="card"><div class="head">
-<h2>서평 목록 <span class="legend"><span><i class="lg-late"></i>마감 지남</span><span><i class="lg-ready"></i>준비 완료</span><span><i class="lg-done"></i>완료</span><span><i class="lg-active"></i>진행 중</span></span></h2><div class="filters"><input id="filtertext" placeholder="책 제목·출판사 검색"><select id="status"><option value="all">전체</option><option value="active">진행 중</option><option value="done">완료</option><option value="late">마감 지남</option></select></div></div><div id="books"></div></div></section>
+<h2>서평 목록 <span class="legend"><span><i class="lg-late"></i>마감 지남</span><span><i class="lg-ready"></i>준비 완료</span><span><i class="lg-done"></i>완료</span><span><i class="lg-active"></i>진행 중</span></span></h2>
+<div class="filters"><input id="filtertext" placeholder="책 제목·출판사 검색"><select id="status"><option value="all">전체</option><option value="active">진행 중</option><option value="done">완료</option><option value="late">마감 지남</option></select></div></div>
+<div id="books"></div></div></section>
+
 <section id="add" hidden><div class="card"><h2 id="formheading">새 책 등록</h2>
 <form id="form" autocomplete="off">
 <label for="info">책제목 / 저자 / 출판사 <span class="muted">(한 줄에 하나씩, 엔터로 구분)</span></label>
@@ -41,10 +40,18 @@
 <div><label for="due">마감일</label><input type="date" id="due"></div>
 <div><label for="fee">원고료 (원)</label><input id="fee" type="number" min="0" max="1000000000" step="1" value="0" inputmode="numeric"></div>
 </div>
-<div class="frow"><span class="srclabel">진행 항목</span><div class="checks"><label><input type="checkbox" id="pic"> Pic</label><label><input type="checkbox" id="blog"> Blog</label><label><input type="checkbox" id="insta"> Inst</label><label><input type="checkbox" id="store"> Store</label></div>
+<div class="frow"><span class="srclabel">진행 항목</span>
+<div class="circs" id="reqbox">
+<label class="circ" title="Pic"><input type="checkbox" id="pic" checked><span>P</span></label>
+<label class="circ" title="Blog"><input type="checkbox" id="blog" checked><span>B</span></label>
+<label class="circ" title="Inst"><input type="checkbox" id="insta" checked><span>I</span></label>
+<label class="circ" title="Store"><input type="checkbox" id="store" checked><span>S</span></label>
+</div>
 <div class="fbtns"><button type="submit">저장</button><button type="button" id="clearbtn" class="alt">초기화</button></div></div>
 <div class="urlbox"><label for="url">서평 URL <span class="muted">(기록용 · 한 줄에 하나씩)</span></label><textarea id="url" rows="5" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://blog.naver.com/...&#10;https://instagram.com/p/..."></textarea></div>
 <p id="msg" role="status"></p></form></div></section>
-<section id="stats" hidden><div class="card"><div class="shead"><h2>독서 통계</h2><select id="statyear" aria-label="연도 선택"></select></div><p class="muted">완료된 책(Pic·Blog·Inst·Store 모두 체크)을 마감일 기준으로 집계합니다.</p><div id="statbody"></div></div></section>
-<section id="backup" hidden><div class="card"><h2>데이터 백업·복원</h2><p class="muted">기록은 각 기기(PC 브라우저, 아이폰)에 따로 저장됩니다. 기기 간에 옮기려면 한쪽에서 백업한 JSON 파일을 다른 쪽에서 복원하세요.</p><button id="export" type="button">JSON 백업 다운로드</button><p><label for="import">백업 복원 (기존 기록 대체)</label><input type="file" id="import" accept="application/json,.json"></p><p id="backupmsg" role="status"></p></div></section>
+
+<section id="stats" hidden><div class="card"><div class="shead"><h2>독서 통계</h2><select id="statyear" aria-label="연도 선택"></select></div><p class="muted">완료된 책을 마감일 기준으로 집계합니다.</p><div id="statbody"></div></div></section>
+
+<section id="backup" hidden><div class="card"><h2>데이터 백업·복원</h2><p class="muted">기록은 이 기기에만 저장됩니다. 기기를 바꾸거나 데이터를 옮기려면 JSON 백업 파일을 사용하세요.</p><button id="export" type="button">JSON 백업 다운로드</button><p><label for="import">백업 복원 (기존 기록 대체)</label><input type="file" id="import" accept="application/json,.json"></p><p id="backupmsg" role="status"></p></div></section>
 </main></div><script src="app.js"></script></body></html>
